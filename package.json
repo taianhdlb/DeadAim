@@ -1,0 +1,29 @@
+{
+  "name": "deadaim",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "test": "node --test tests/*.test.js",
+    "preview": "vite preview --host 0.0.0.0",
+    "check": "npm test && npm run build",
+    "format": "prettier --write src tests *.json *.jsonc *.js index.html README.md .github/workflows/*.yml",
+    "worker:dev": "npm run build && wrangler dev",
+    "deploy:check": "npm run check && wrangler deploy --dry-run",
+    "predeploy": "npm run check",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.186.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.9.7",
+    "vite": "^6.3.5",
+    "wrangler": "^4.132.0"
+  }
+}
